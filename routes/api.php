@@ -71,3 +71,9 @@ Route::prefix('store')->name('api.store.')->group(function () {
         Route::delete('/addresses/{id}', [\App\Http\Controllers\Api\Store\MyAccount\AddressController::class, 'destroy']);
     });
 });
+
+// Prestashop Legacy Routes (Dynamic Endpoint for all tables)
+Route::prefix('prestashop')->name('api.prestashop.')->group(function () {
+    Route::get('/{table}', [\App\Http\Controllers\Api\PrestashopController::class, 'index']);
+    Route::get('/{table}/{id}', [\App\Http\Controllers\Api\PrestashopController::class, 'show']);
+});

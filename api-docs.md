@@ -83,3 +83,27 @@ Para cada recurso (`{resource}`), existen los siguientes 5 métodos:
 ### Mis Órdenes
 - `GET /apis/store/myaccount/orders`: Historial de pedidos realizados por el usuario.
 - `GET /apis/store/myaccount/orders/{reference}`: Detalle de un pedido específico por su código de referencia.
+
+---
+
+## 4. Prestashop Legacy APIs
+**Prefijo Base:** `/apis/prestashop/`
+**Propósito:** Acceso de sólo lectura en tiempo real a la base de datos de Prestashop (`todoparasoldarcommx`). Este es un endpoint dinámico que te permite consultar dinámicamente **cualquiera** de las más de 160 tablas originales de Prestashop (ej. `ps_product`, `ps_category`, `ps_customer`).
+
+Para este endpoint, el sistema añade automáticamente el prefijo `ps_` a la tabla solicitada, por lo que debes enviar el nombre base de la tabla.
+
+### Consultas Dinámicas
+- `GET /apis/prestashop/{table}`: Listar registros de la tabla (Soporta paginación por defecto, y filtrado básico usando query parameters).
+  - *Ejemplo:* `/apis/prestashop/product` devolverá los registros de la tabla `ps_product`.
+  - *Ejemplo con filtro:* `/apis/prestashop/product?id_category_default=5`
+- `GET /apis/prestashop/{table}/{id}`: Ver el detalle de un registro usando la llave primaria de la tabla (el sistema deduce inteligentemente `id_{table}`).
+  - *Ejemplo:* `/apis/prestashop/product/12` devolverá el producto cuyo `id_product` sea 12.
+
+**Tablas más comunes disponibles (entre muchas otras):**
+- `product`
+- `category`
+- `customer`
+- `orders`
+- `address`
+- `manufacturer`
+- `supplier`
