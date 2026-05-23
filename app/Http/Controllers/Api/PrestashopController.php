@@ -18,13 +18,32 @@ class PrestashopController extends Controller
             // So requesting /apis/prestashop/product will query 'ps_product'
             $query = DB::connection('legacy')->table($table);
             
-            // Allow basic filtering via query params
+            // Allow basic and advanced filtering via query params
             $filters = $request->except(['page', 'limit']);
             foreach ($filters as $column => $value) {
-                // Ensure no complex arrays to avoid exceptions
                 if (is_scalar($value)) {
+                    // Basic exact match: ?column=value
                     $query->where($column, $value);
+                } elseif (is_array($value)) {
+                    // Advanced match: ?column[operator]=value (e.g. ?price[gt]=100)
+                    $operators = [
+                        'eq' => '=', 'neq' => '!=',
+                        'gt' => '>', 'gte' => '>=',
+                        'lt' => '<', 'lte' => '<=',
+                        'like' => 'LIKE'
+                    ];
+                    foreach ($value as $op => $val) {
+                        if (array_key_exists($op, $operators)) {
+                            $query->where($column, $operators[$op], $op === 'like' ? "%{$val}%" : $val);
+                        }
+                    }
                 }
+            }
+            
+            // Allow sorting via ?sort_by=column&sort_dir=desc
+            if ($request->has('sort_by')) {
+                $dir = strtolower($request->input('sort_dir', 'asc')) === 'desc' ? 'desc' : 'asc';
+                $query->orderBy($request->input('sort_by'), $dir);
             }
             
             $limit = $request->input('limit', 15);

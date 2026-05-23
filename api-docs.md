@@ -93,9 +93,14 @@ Para cada recurso (`{resource}`), existen los siguientes 5 métodos:
 Para este endpoint, el sistema añade automáticamente el prefijo `ps_` a la tabla solicitada, por lo que debes enviar el nombre base de la tabla.
 
 ### Consultas Dinámicas
-- `GET /apis/prestashop/{table}`: Listar registros de la tabla (Soporta paginación por defecto, y filtrado básico usando query parameters).
-  - *Ejemplo:* `/apis/prestashop/product` devolverá los registros de la tabla `ps_product`.
-  - *Ejemplo con filtro:* `/apis/prestashop/product?id_category_default=5`
+- `GET /apis/prestashop/{table}`: Listar registros de la tabla. Soporta **paginación**, **ordenamiento** y **filtros avanzados**.
+  - **Paginación:** Usa el parámetro `?limit=20` y `?page=2`.
+  - **Ordenamiento:** Usa `?sort_by=column` y `?sort_dir=asc|desc`.
+  - **Filtros exactos:** `?id_category_default=5`
+  - **Filtros avanzados:** Se soportan operadores pasándolos como array `[operador]`. Operadores soportados: `eq`, `neq`, `gt`, `gte`, `lt`, `lte`, `like`.
+    - *Ejemplo mayor que:* `/apis/prestashop/product?price[gt]=100`
+    - *Ejemplo LIKE:* `/apis/prestashop/product?reference[like]=S-100`
+
 - `GET /apis/prestashop/{table}/{id}`: Ver el detalle de un registro usando la llave primaria de la tabla (el sistema deduce inteligentemente `id_{table}`).
   - *Ejemplo:* `/apis/prestashop/product/12` devolverá el producto cuyo `id_product` sea 12.
 
