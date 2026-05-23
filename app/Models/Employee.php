@@ -13,7 +13,8 @@ class Employee extends Authenticatable
     protected $connection = 'legacy';
     protected $table = 'employee';
     protected $primaryKey = 'id_employee';
-    public $timestamps = false; // ps_employee doesn't have standard created_at/updated_at
+    public $timestamps = false;
+    protected $guarded = [];
 
     /**
      * Override the password column for authentication.

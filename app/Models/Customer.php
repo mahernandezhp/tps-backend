@@ -13,6 +13,7 @@ class Customer extends Authenticatable
     protected $connection = 'legacy';
     protected $table = 'customer';
     protected $primaryKey = 'id_customer';
+    protected $guarded = [];
     
     // ps_customer has date_add and date_upd instead of created_at / updated_at
     const CREATED_AT = 'date_add';
