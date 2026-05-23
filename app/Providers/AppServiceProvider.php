@@ -20,6 +20,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        \Illuminate\Support\Facades\Hash::extend('prestashop', function () {
+            return new \App\Hashing\PrestashopHasher();
+        });
+        
         Vite::prefetch(concurrency: 3);
     }
 }

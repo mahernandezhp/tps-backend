@@ -12,7 +12,7 @@ Route::get('/status', function () {
 });
 
 // Backoffice Routes
-Route::prefix('backoffice')->name('api.backoffice.')->middleware(['auth:sanctum'])->group(function () {
+Route::prefix('backoffice')->name('api.backoffice.')->middleware(['auth:sanctum,admin'])->group(function () {
     Route::apiResource('addresses', \App\Http\Controllers\Api\Backoffice\AddressController::class);
     Route::apiResource('attributes', \App\Http\Controllers\Api\Backoffice\AttributeController::class);
     Route::apiResource('attribute-values', \App\Http\Controllers\Api\Backoffice\AttributeValueController::class);
@@ -39,15 +39,15 @@ Route::prefix('store')->name('api.store.')->group(function () {
     // Auth Routes
     Route::post('/register', [\App\Http\Controllers\Api\Store\AuthController::class, 'register']);
     Route::post('/login', [\App\Http\Controllers\Api\Store\AuthController::class, 'login']);
-    Route::post('/logout', [\App\Http\Controllers\Api\Store\AuthController::class, 'logout'])->middleware('auth:sanctum');
-    Route::get('/me', [\App\Http\Controllers\Api\Store\AuthController::class, 'me'])->middleware('auth:sanctum');
+    Route::post('/logout', [\App\Http\Controllers\Api\Store\AuthController::class, 'logout'])->middleware('auth:sanctum,store');
+    Route::get('/me', [\App\Http\Controllers\Api\Store\AuthController::class, 'me'])->middleware('auth:sanctum,store');
     
     // Cart (Guest & Auth)
     Route::get('/cart', [\App\Http\Controllers\Api\Store\CartController::class, 'getCart']);
     Route::post('/cart', [\App\Http\Controllers\Api\Store\CartController::class, 'addItem']);
     Route::put('/cart/{itemId}', [\App\Http\Controllers\Api\Store\CartController::class, 'updateItem']);
     Route::delete('/cart/{itemId}', [\App\Http\Controllers\Api\Store\CartController::class, 'removeItem']);
-    Route::post('/cart/merge', [\App\Http\Controllers\Api\Store\CartController::class, 'mergeCart'])->middleware('auth:sanctum');
+    Route::post('/cart/merge', [\App\Http\Controllers\Api\Store\CartController::class, 'mergeCart'])->middleware('auth:sanctum,store');
     
     // Checkout (Guest & Auth)
     Route::post('/checkout', [\App\Http\Controllers\Api\Store\CheckoutController::class, 'placeOrder']);
@@ -56,7 +56,7 @@ Route::prefix('store')->name('api.store.')->group(function () {
     Route::post('/payment/mercadopago/{orderId}', [\App\Http\Controllers\Api\Store\MercadoPagoController::class, 'createPreference']);
     
     // MyAccount Protected Routes
-    Route::prefix('myaccount')->name('myaccount.')->middleware('auth:sanctum')->group(function () {
+    Route::prefix('myaccount')->name('myaccount.')->middleware('auth:sanctum,store')->group(function () {
         Route::get('/profile', [\App\Http\Controllers\Api\Store\MyAccount\ProfileController::class, 'show'])->name('profile.show');
         Route::put('/profile', [\App\Http\Controllers\Api\Store\MyAccount\ProfileController::class, 'update'])->name('profile.update');
         
